@@ -1,0 +1,54 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "maatchi.predictivebuffer",
+	"name": "Maatchi's Predictive Buffer",
+	"developer": "Maatchi",
+	"description": "Trajectory-based input buffer: simulates your next few ticks and delays a press (or wave release) by up to 1-10 frames when that would save you.",
+	"tags": ["gameplay", "utility"],
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"description": "Turn the predictive buffer on or off. Takes effect immediately, even mid-level.",
+			"default": true
+		},
+		"buffer-frames": {
+			"type": "int",
+			"name": "Buffer (frames)",
+			"description": "Maximum delay, in frames at 60 FPS, the mod may add to a press (and robot release) to dodge a hazard. 1 frame = 4 physics ticks. Higher values catch earlier mistakes but cost more CPU on each press.",
+			"default": 1,
+			"min": 1,
+			"max": 10,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"big-arrows": false,
+				"input": true
+			}
+		},
+		"wave-buffer-frames": {
+			"type": "int",
+			"name": "Wave buffer (frames)",
+			"description": "Same as above, but used while a wave is active (applies to both presses and releases).",
+			"default": 1,
+			"min": 1,
+			"max": 10,
+			"control": {
+				"slider": true,
+				"arrows": true,
+				"big-arrows": false,
+				"input": true
+			}
+		},
+		"log-saves": {
+			"type": "bool",
+			"name": "Log saves",
+			"description": "Write a line to the Geode log every time the buffer delays an input. Useful for debugging; leave off for normal play.",
+			"default": false
+		}
+	}
+}
